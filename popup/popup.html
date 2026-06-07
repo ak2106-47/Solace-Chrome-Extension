@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Solace</title>
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="wordmark">Solace</span>
+      </div>
+      <label class="switch" title="Turn comfort styling on for this site">
+        <input type="checkbox" id="master" />
+        <span class="track"><span class="thumb"></span></span>
+      </label>
+    </header>
+
+    <p class="site" id="siteLabel">This site</p>
+
+    <div id="unavailable" class="notice" hidden>
+      Solace can't run on this page (browser or store pages are off-limits).
+    </div>
+
+    <section class="card">
+      <h2>Reading</h2>
+      <label class="row">
+        <span>Font</span>
+        <select id="font">
+          <option value="default">Site default</option>
+          <option value="opendyslexic">OpenDyslexic</option>
+          <option value="lexend">Lexend</option>
+          <option value="verdana">Verdana</option>
+          <option value="tahoma">Tahoma</option>
+          <option value="comic">Comic Sans</option>
+          <option value="arial">Arial</option>
+        </select>
+      </label>
+      <label class="row slider">
+        <span>Line spacing <b id="lhVal">1.6</b></span>
+        <input type="range" id="lineHeight" min="1.2" max="2.6" step="0.1" />
+      </label>
+      <label class="row slider">
+        <span>Letter spacing <b id="lsVal">0px</b></span>
+        <input type="range" id="letterSpacing" min="0" max="6" step="0.5" />
+      </label>
+      <div class="row tints">
+        <span>Tint</span>
+        <div class="chips" id="tints" role="group" aria-label="Colour tint">
+          <button class="chip" data-tint="none" title="None" style="--c:#fff">—</button>
+          <button class="chip" data-tint="cream" title="Cream" style="--c:#fff7e0"></button>
+          <button class="chip" data-tint="peach" title="Peach" style="--c:#ffe9d6"></button>
+          <button class="chip" data-tint="rose" title="Rose" style="--c:#ffe0e6"></button>
+          <button class="chip" data-tint="mint" title="Mint" style="--c:#def5e6"></button>
+          <button class="chip" data-tint="sky" title="Sky" style="--c:#daecfa"></button>
+          <button class="chip" data-tint="dark" title="Dim" style="--c:#2b2b2b"></button>
+        </div>
+      </div>
+      <label class="row toggle"><span>Reading ruler</span><input type="checkbox" id="ruler" /></label>
+      <label class="row toggle"><span>Reduce motion</span><input type="checkbox" id="reduceMotion" /></label>
+      <label class="row toggle"><span>Dictionary on select</span><input type="checkbox" id="dictionary" /></label>
+    </section>
+
+    <section class="card">
+      <h2>Read aloud</h2>
+      <div class="tts">
+        <button id="play" class="btn primary">&#9658; Read</button>
+        <button id="stop" class="btn">&#9632; Stop</button>
+      </div>
+      <label class="row slider">
+        <span>Speed <b id="rateVal">1.0&times;</b></span>
+        <input type="range" id="rate" min="0.25" max="2" step="0.05" />
+      </label>
+      <p class="hint">A player with a pause button appears on the page while reading.</p>
+    </section>
+
+    <section class="card">
+      <h2>Tools</h2>
+      <div class="tools">
+        <button class="tool" id="reader"><span>&#128214;</span>Reader mode</button>
+        <button class="tool ai" id="summarize"><span>&#10024;</span>Summarize &amp; read</button>
+        <button class="tool ai" id="simplify"><span>&#128221;</span>Simplify</button>
+        <button class="tool ai" id="translate"><span>&#127760;</span>Translate</button>
+        <button class="tool ai" id="describe"><span>&#128444;</span>Describe image</button>
+      </div>
+      <p class="hint" id="aiNote" hidden>
+        AI tools use Chrome's free on-device AI, which isn't available on this device or Chrome version.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Captions</h2>
+      <label class="row toggle">
+        <span>Enhance video captions <b id="capInfo" class="muted"></b></span>
+        <input type="checkbox" id="captions" />
+      </label>
+    </section>
+
+    <footer class="foot">
+      <button id="openOptions" class="link">All settings &amp; profiles &rarr;</button>
+    </footer>
+    <script src="../lib/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

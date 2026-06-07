@@ -1,0 +1,14 @@
+/* content/overlay.css
+ * Small, always-present rules. The heavy per-page styling is injected
+ * dynamically by dyslexia.js so it can be rebuilt as settings change.
+ */
+.solace-reading {
+  transition: background 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #solace-ruler-top,
+  #solace-ruler-bottom {
+    transition: none !important;
+  }
+}

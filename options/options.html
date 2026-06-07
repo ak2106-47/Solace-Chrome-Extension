@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="options.css" />
+    <title>Solace — Settings</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <h1>Solace</h1>
+            <p>A calmer, more comfortable way to read</p>
+          </div>
+        </div>
+        <label class="row toggle big">
+          <span>Turn styling on by default</span>
+          <input type="checkbox" id="enabled" />
+        </label>
+      </header>
+
+      <section class="card onboard" id="onboard" hidden>
+        <h2>Welcome — pick a starting point</h2>
+        <p class="hint">Choose a profile that fits, then fine-tune anything below. You can change or save your own profiles anytime.</p>
+        <div class="starters" id="starters"></div>
+        <button class="link" id="dismissOnboard">Skip for now</button>
+      </section>
+
+      <main class="grid">
+        <div class="col">
+          <section class="card">
+            <h2>Reading comfort</h2>
+            <label class="field"><span class="lbl">Font</span>
+              <select id="font">
+                <option value="default">Site default</option>
+                <option value="opendyslexic">OpenDyslexic</option>
+                <option value="lexend">Lexend</option>
+                <option value="verdana">Verdana</option>
+                <option value="tahoma">Tahoma</option>
+                <option value="comic">Comic Sans</option>
+                <option value="arial">Arial</option>
+              </select>
+            </label>
+            <label class="field"><span class="lbl">Page zoom <b id="zoomVal">100%</b></span>
+              <input type="range" id="zoom" min="80" max="160" step="5" /></label>
+            <label class="field"><span class="lbl">Line spacing <b id="lhVal">1.6</b></span>
+              <input type="range" id="lineHeight" min="1.2" max="2.6" step="0.1" /></label>
+            <label class="field"><span class="lbl">Letter spacing <b id="lsVal">0px</b></span>
+              <input type="range" id="letterSpacing" min="0" max="6" step="0.5" /></label>
+            <label class="field"><span class="lbl">Word spacing <b id="wsVal">0px</b></span>
+              <input type="range" id="wordSpacing" min="0" max="16" step="1" /></label>
+            <label class="field"><span class="lbl">Paragraph spacing <b id="psVal">0</b></span>
+              <input type="range" id="paragraphSpacing" min="0" max="2" step="0.25" /></label>
+            <label class="field"><span class="lbl">Line width <b id="lwVal">Off</b></span>
+              <input type="range" id="lineWidth" min="0" max="900" step="20" /></label>
+            <div class="field"><span class="lbl">Colour tint</span>
+              <div class="chips" id="tints" role="group" aria-label="Colour tint">
+                <button class="chip" data-tint="none" style="--c:#fff">—</button>
+                <button class="chip" data-tint="cream" style="--c:#fff7e0"></button>
+                <button class="chip" data-tint="peach" style="--c:#ffe9d6"></button>
+                <button class="chip" data-tint="rose" style="--c:#ffe0e6"></button>
+                <button class="chip" data-tint="mint" style="--c:#def5e6"></button>
+                <button class="chip" data-tint="sky" style="--c:#daecfa"></button>
+                <button class="chip" data-tint="grey" style="--c:#d2d2d2"></button>
+                <button class="chip" data-tint="dark" style="--c:#2b2b2b"></button>
+              </div>
+            </div>
+            <label class="field"><span class="lbl">Tint strength <b id="toVal">25%</b></span>
+              <input type="range" id="tintOpacity" min="0.05" max="0.6" step="0.05" /></label>
+            <label class="field"><span class="lbl">Colour-vision assist</span>
+              <select id="colorBlind">
+                <option value="none">Off</option>
+                <option value="protanopia">Protanopia (red-weak)</option>
+                <option value="deuteranopia">Deuteranopia (green-weak)</option>
+                <option value="tritanopia">Tritanopia (blue-weak)</option>
+              </select>
+            </label>
+            <label class="row toggle"><span>Reduce motion (stop animations &amp; autoplay)</span><input type="checkbox" id="reduceMotion" /></label>
+            <label class="row toggle"><span>Reading ruler</span><input type="checkbox" id="ruler" /></label>
+            <label class="field"><span class="lbl">Ruler band height <b id="rhVal">64px</b></span>
+              <input type="range" id="rulerHeight" min="32" max="160" step="8" /></label>
+          </section>
+
+          <section class="card">
+            <h2>Read aloud</h2>
+            <label class="field"><span class="lbl">Voice</span>
+              <select id="voice"><option>Loading voices…</option></select></label>
+            <label class="field"><span class="lbl">Speed <b id="rateVal">1.00×</b></span>
+              <input type="range" id="ttsRate" min="0.25" max="2" step="0.05" /></label>
+            <label class="field"><span class="lbl">Pitch <b id="pitchVal">1.0</b></span>
+              <input type="range" id="ttsPitch" min="0" max="2" step="0.1" /></label>
+            <label class="row toggle"><span>Show on-screen player (with pause)</span><input type="checkbox" id="showPlayer" /></label>
+            <label class="row toggle"><span>Highlight text while reading</span><input type="checkbox" id="ttsHighlight" /></label>
+            <label class="row toggle"><span>Announce headings</span><input type="checkbox" id="announceHeadings" /></label>
+            <label class="row toggle"><span>Read image descriptions (alt text)</span><input type="checkbox" id="readImages" /></label>
+            <label class="row toggle"><span>Alt-click a paragraph to read from there</span><input type="checkbox" id="clickToRead" /></label>
+            <label class="row toggle"><span>Look up a word when you select it <b class="muted">(online dictionary)</b></span><input type="checkbox" id="dictionary" /></label>
+            <div class="btns">
+              <button id="testVoice" class="btn primary">Test voice</button>
+              <button id="stopVoice" class="btn">Stop</button>
+            </div>
+            <p class="hint" id="voiceNote"></p>
+          </section>
+
+          <section class="card">
+            <h2>On-device AI</h2>
+            <p class="hint" id="aiStatus">Checking availability…</p>
+            <label class="field"><span class="lbl">Summary style</span>
+              <select id="aiSummaryFormat">
+                <option value="key-points">Key points</option>
+                <option value="tldr">TL;DR</option>
+                <option value="teaser">Teaser</option>
+              </select>
+            </label>
+            <label class="field"><span class="lbl">Summary length</span>
+              <select id="aiSummaryLength">
+                <option value="short">Short</option>
+                <option value="medium">Medium</option>
+                <option value="long">Long</option>
+              </select>
+            </label>
+            <label class="field"><span class="lbl">Translate into</span>
+              <select id="translateTo">
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="ja">Japanese</option>
+                <option value="pt">Portuguese</option>
+                <option value="hi">Hindi</option>
+                <option value="zh">Chinese</option>
+                <option value="ar">Arabic</option>
+              </select>
+            </label>
+            <p class="hint">Summarize, simplify, translate, and describe images run free and on-device via Chrome's built-in AI. The first use downloads a model in the background.</p>
+          </section>
+
+          <section class="card">
+            <h2>Video captions</h2>
+            <label class="row toggle"><span>Enhance &amp; restyle native captions</span><input type="checkbox" id="captionsEnhance" /></label>
+            <label class="field"><span class="lbl">Caption size <b id="cfVal">120%</b></span>
+              <input type="range" id="captionFont" min="80" max="220" step="10" /></label>
+            <label class="field"><span class="lbl">Caption colour</span><input type="color" id="captionColor" /></label>
+            <label class="field"><span class="lbl">Caption background <b id="cbVal">75%</b></span>
+              <input type="range" id="captionBgOpacity" min="0" max="1" step="0.05" /></label>
+            <p class="hint">Styles browser-native caption tracks. Players that draw their own captions (e.g. YouTube), and auto-captioning videos that have none, aren't covered.</p>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card preview-card">
+            <h2>Live preview</h2>
+            <div class="preview" id="preview">
+              <h3>The quick brown fox</h3>
+              <p>People read more comfortably when the type, spacing, and colour suit them. Adjust the controls and this sample updates so you can find a setting that feels easy on your eyes.</p>
+              <p>Good line length, generous spacing, and a soft tint can each make a real difference for reading stamina.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Profiles</h2>
+            <p class="hint">Save your current settings as a profile you can switch to in one click.</p>
+            <div class="btns">
+              <input type="text" id="presetName" placeholder="Profile name" />
+              <button id="savePreset" class="btn primary">Save</button>
+            </div>
+            <ul id="presetList" class="presets"></ul>
+          </section>
+
+          <section class="card">
+            <h2>Shortcuts &amp; privacy</h2>
+            <ul class="info">
+              <li><b>Alt+Shift+D</b> — toggle styling</li>
+              <li><b>Alt+Shift+R</b> — read aloud / pause</li>
+              <li><b>Alt+Shift+S</b> — stop reading</li>
+              <li><b>Alt+Shift+F</b> — reader mode</li>
+              <li><b>summarize</b> — set your own at chrome://extensions/shortcuts</li>
+            </ul>
+            <button id="editShortcuts" class="link">Change shortcuts ↗</button>
+            <p class="hint">Everything runs on your device. Built-in voices and AI are local. Some high-quality Chrome voices stream text to Google to generate audio.</p>
+            <button id="reset" class="btn danger">Reset all to defaults</button>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../lib/storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
